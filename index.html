@@ -367,5 +367,37 @@ document.getElementById('lb-close').addEventListener('click',function(){lb.class
 lb.addEventListener('click',function(e){if(e.target===lb)lb.classList.remove('open');});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('open');});
 </script>
+<script id="skylar-anchor-router">
+(function(){
+  var labels={home:'Home',about:'Home',services:'Services',projects:'Work',work:'Work',contact:'Hire Me'};
+  var hashes={'Home':'home','Work':'projects','Services':'services','Hire Me':'contact'};
+  function clickLabel(label){
+    var btns=Array.prototype.slice.call(document.querySelectorAll('button')).filter(function(b){return b.textContent.trim()===label;});
+    if(btns.length){btns[btns.length-1].click();return true;}
+    return false;
+  }
+  function go(){
+    var h=(location.hash||'').replace('#','').toLowerCase();
+    if(!labels[h])return;
+    clickLabel(labels[h]);
+    setTimeout(function(){
+      if(h==='about'){
+        var els=Array.prototype.slice.call(document.querySelectorAll('h1,h2,h3'));
+        var t=els.filter(function(e){return (e.textContent||'').toUpperCase().indexOf('ABOUT')>-1;})[0];
+        if(t){t.scrollIntoView({behavior:'smooth'});}
+      }else{window.scrollTo(0,0);}
+    },120);
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('button'):null;
+    if(b&&hashes[b.textContent.trim()]){
+      try{history.replaceState(null,'','#'+hashes[b.textContent.trim()]);}catch(err){}
+    }
+  },true);
+  window.addEventListener('hashchange',go);
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',function(){setTimeout(go,60);});}
+  else{setTimeout(go,60);}
+})();
+</script>
 </body>
 </html>
