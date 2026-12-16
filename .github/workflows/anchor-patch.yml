@@ -1,0 +1,61 @@
+name: Anchor patch
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add anchor routing
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path('index.html')
+          s = p.read_text(encoding='utf-8', errors='ignore')
+          if 'skylar-anchor-router' not in s:
+              script = """<script id="skylar-anchor-router">
+          (function(){
+            var labels={home:'Home',about:'Home',services:'Services',projects:'Work',work:'Work',contact:'Hire Me'};
+            var hashes={'Home':'home','Work':'projects','Services':'services','Hire Me':'contact'};
+            function clickLabel(label){
+              var btns=Array.prototype.slice.call(document.querySelectorAll('button')).filter(function(b){return b.textContent.trim()===label;});
+              if(btns.length){btns[btns.length-1].click();return true;}
+              return false;
+            }
+            function go(){
+              var h=(location.hash||'').replace('#','').toLowerCase();
+              if(!labels[h])return;
+              clickLabel(labels[h]);
+              setTimeout(function(){
+                if(h==='about'){
+                  var els=Array.prototype.slice.call(document.querySelectorAll('h1,h2,h3'));
+                  var t=els.filter(function(e){return (e.textContent||'').toUpperCase().indexOf('ABOUT')>-1;})[0];
+                  if(t){t.scrollIntoView({behavior:'smooth'});}
+                }else{window.scrollTo(0,0);}
+              },120);
+            }
+            document.addEventListener('click',function(e){
+              var b=e.target.closest?e.target.closest('button'):null;
+              if(b&&hashes[b.textContent.trim()]){
+                try{history.replaceState(null,'','#'+hashes[b.textContent.trim()]);}catch(err){}
+              }
+            },true);
+            window.addEventListener('hashchange',go);
+            if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',function(){setTimeout(go,60);});}
+            else{setTimeout(go,60);}
+          })();
+          </script>
+          """
+              if '</body>' in s:
+                  s=s.replace('</body>',script+'</body>',1)
+              else:
+                  s=s+script
+              p.write_text(s,encoding='utf-8')
+          PY
+          rm -f .github/workflows/anchor-patch.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add anchor sections: home about services projects contact" || echo "No changes"
+          git push
