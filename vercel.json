@@ -2,8 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/", "destination": "/skylar-tech-portfolio.html" },
-    { "source": "/index", "destination": "/skylar-tech-portfolio.html" }
+    { "source": "/", "destination": "/skylar-tech-portfolio" },
+    { "source": "/index", "destination": "/skylar-tech-portfolio" }
   ],
   "headers": [
     {
