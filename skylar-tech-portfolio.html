@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Skylar Tech — Websites, Flyers, Logos & AI Videos</title>
+<meta name="description" content="Skylar Tech builds websites, flyers, logos and AI videos that help businesses get clients.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060a13; --bg2:#0a101f; --panel:#0d1526; --panel2:#111c33;
+  --line:rgba(148,180,255,.16); --text:#eef3ff; --muted:#9fb0cf; --dim:#7186ab;
+  --blue:#3b82f6; --cyan:#22d3ee; --gold:#f5c451; --green:#25d366;
+  --radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;line-height:1.6;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+h1,h2,h3{font-family:Sora,Manrope,sans-serif;line-height:1.12;margin:0}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+/* ---------- Top navigation ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(6,10,19,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:28px;height:72px}
+.brand{display:flex;align-items:center;gap:11px;font-family:Sora,sans-serif;font-weight:800;font-size:1.18rem;letter-spacing:.02em;white-space:nowrap}
+.brand .mark{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:1.25rem;color:#04101f;
+  background:linear-gradient(135deg,var(--cyan),var(--blue));box-shadow:0 8px 24px rgba(59,130,246,.45)}
+.brand em{font-style:normal;color:var(--cyan)}
+.navlinks{display:flex;align-items:center;gap:6px;margin-left:auto}
+.navlinks>a,.dropbtn{padding:10px 14px;border-radius:10px;font-weight:700;font-size:.98rem;color:var(--muted);
+  background:none;border:0;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.navlinks>a:hover,.dropbtn:hover{color:var(--text);background:rgba(59,130,246,.12)}
+.navlinks>a.active,.dropbtn.active{color:var(--cyan)}
+.dropdown{position:relative}
+.dropbtn .chev{transition:transform .2s;font-size:.75rem}
+.dropdown:hover .chev,.dropdown.open .chev{transform:rotate(180deg)}
+.menu{position:absolute;top:calc(100% + 10px);left:0;min-width:240px;background:var(--panel2);border:1px solid var(--line);
+  border-radius:16px;padding:8px;box-shadow:0 24px 60px rgba(0,0,0,.55);opacity:0;visibility:hidden;transform:translateY(8px);
+  transition:opacity .18s,transform .18s,visibility .18s}
+.dropdown:hover .menu,.dropdown:focus-within .menu,.dropdown.open .menu{opacity:1;visibility:visible;transform:none}
+.menu a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:11px;font-weight:700}
+.menu a small{display:block;font-weight:600;color:var(--dim);font-size:.8rem}
+.menu a:hover{background:rgba(59,130,246,.14)}
+.menu .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(34,211,238,.13);font-size:1.05rem;flex:none}
+.hire{margin-left:14px;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#04101f;font-weight:800;
+  padding:12px 20px;border-radius:12px;white-space:nowrap;box-shadow:0 10px 28px rgba(59,130,246,.4)}
+.hire:hover{filter:brightness(1.1)}
+.burger{display:none;margin-left:auto;background:var(--panel2);border:1px solid var(--line);color:var(--text);
+  width:46px;height:46px;border-radius:12px;font-size:1.3rem}
+
+/* ---------- Views ---------- */
+.view{display:none}
+.view.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view.on{animation:none}html{scroll-behavior:auto}}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;padding:84px 0 70px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-40% -20% auto;height:640px;pointer-events:none;
+  background:radial-gradient(560px 380px at 22% 30%,rgba(59,130,246,.34),transparent 65%),
+             radial-gradient(480px 340px at 82% 18%,rgba(34,211,238,.22),transparent 65%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:52px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(13,21,38,.7);
+  padding:7px 14px;border-radius:999px;font-weight:700;font-size:.85rem;color:var(--muted)}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.hero h1{font-size:clamp(2.3rem,5.4vw,3.9rem);font-weight:800;margin:22px 0 18px}
+.hero h1 .grad{background:linear-gradient(90deg,var(--cyan),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--muted);font-size:1.13rem;max-width:34rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:14px;font-weight:800;min-height:52px;border:1px solid transparent}
+.btn-wa{background:var(--green);color:#05240f;box-shadow:0 12px 30px rgba(37,211,102,.3)}
+.btn-wa:hover{filter:brightness(1.07)}
+.btn-ghost{border-color:var(--line);background:rgba(13,21,38,.7);color:var(--text)}
+.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.hero-points{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;color:var(--muted);font-weight:700;font-size:.95rem}
+.hero-points span::before{content:"✓ ";color:var(--cyan);font-weight:800}
+
+/* Hero browser mockup */
+.mock{position:relative}
+.browser{background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;
+  box-shadow:0 40px 90px rgba(0,0,0,.55);transform:rotate(1.2deg)}
+.browser-bar{display:flex;align-items:center;gap:7px;padding:13px 16px;background:var(--panel2);border-bottom:1px solid var(--line)}
+.browser-bar i{width:11px;height:11px;border-radius:50%;background:#33456b}
+.browser-bar i:first-child{background:#f87171}.browser-bar i:nth-child(2){background:var(--gold)}.browser-bar i:nth-child(3){background:var(--green)}
+.browser-bar .url{margin-left:10px;flex:1;background:rgba(6,10,19,.65);border-radius:8px;padding:5px 12px;font-size:.8rem;color:var(--dim);font-weight:700}
+.browser-body{padding:30px 28px 34px;background:linear-gradient(160deg,#0e1a33,#081020)}
+.browser-body .tag{color:var(--cyan);font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+.browser-body h3{font-size:1.9rem;margin:10px 0 10px}
+.browser-body p{color:var(--muted);font-size:.95rem;max-width:22rem}
+.mock-btn{display:inline-block;margin-top:20px;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#04101f;
+  font-weight:800;padding:11px 20px;border-radius:11px;font-size:.92rem}
+.mock-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.mock-cards div{height:74px;border-radius:13px;border:1px solid var(--line)}
+.mc1{background:linear-gradient(140deg,#164e63,#0e7490)}
+.mc2{background:linear-gradient(140deg,#7c2d12,#c2410c)}
+.mc3{background:linear-gradient(140deg,#3b0764,#7e22ce)}
+.float-chip{position:absolute;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:11px 16px;
+  font-weight:800;font-size:.9rem;box-shadow:0 18px 44px rgba(0,0,0,.5);display:flex;gap:9px;align-items:center}
+.chip-a{left:-16px;bottom:44px}.chip-b{right:-8px;top:-20px}
+.float-chip small{display:block;color:var(--dim);font-weight:700;font-size:.74rem}
+
+/* ---------- Sections ---------- */
+section{padding:72px 0}
+.sec-head{max-width:42rem;margin-bottom:40px}
+.kicker{color:var(--cyan);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.8rem}
+.sec-head h2{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:800;margin:12px 0 12px}
+.sec-head p{color:var(--muted);font-size:1.05rem}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+a.card{transition:transform .2s,border-color .2s}
+a.card:hover{transform:translateY(-5px);border-color:rgba(34,211,238,.5)}
+.card-body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-body h3{font-size:1.18rem}
+.card-body p{color:var(--muted);font-size:.96rem;flex:1}
+.card-link{color:var(--cyan);font-weight:800}
+.sample-tag{position:absolute;top:14px;left:14px;background:rgba(6,10,19,.82);border:1px solid rgba(245,196,81,.55);
+  color:var(--gold);font-weight:800;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+  padding:5px 11px;border-radius:999px;z-index:2}
+.thumb{position:relative;aspect-ratio:4/3;overflow:hidden}
+
+/* Website thumbs */
+.site-thumb{padding:56px 22px 0;display:flex;flex-direction:column}
+.site-thumb .snav{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:.8rem}
+.site-thumb .snav i{display:block;width:52px;height:8px;border-radius:4px;background:rgba(255,255,255,.35)}
+.site-thumb h4{font-family:Sora,sans-serif;font-size:1.45rem;line-height:1.15;margin:22px 0 8px;max-width:13rem}
+.site-thumb p{font-size:.82rem;opacity:.85;max-width:14rem}
+.site-thumb .sbtn{margin-top:16px;align-self:flex-start;padding:8px 16px;border-radius:9px;font-weight:800;font-size:.8rem;background:#fff;color:#111}
+.site-thumb .simg{margin-top:auto;height:64px;border-radius:14px 14px 0 0;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-bottom:0}
+.t-salon{background:linear-gradient(150deg,#831843,#db2777)}
+.t-cafe{background:linear-gradient(150deg,#451a03,#b45309)}
+.t-skin{background:linear-gradient(150deg,#134e4a,#0d9488)}
+.t-clinic{background:linear-gradient(150deg,#172554,#2563eb)}
+.t-shop{background:linear-gradient(150deg,#2e1065,#7c3aed)}
+.t-food{background:linear-gradient(150deg,#450a0a,#dc2626)}
+
+/* Flyer thumbs */
+.flyer-thumb{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px;gap:6px}
+.flyer-thumb .big{font-family:Sora,sans-serif;font-weight:800;font-size:2rem;line-height:1.05}
+.flyer-thumb .sub{font-weight:700;opacity:.9;font-size:.9rem}
+.flyer-thumb .price{margin-top:10px;background:#fff;color:#111;font-weight:800;padding:7px 18px;border-radius:999px}
+.f1{background:radial-gradient(300px 220px at 50% 0%,#f59e0b,#7c2d12)}
+.f2{background:radial-gradient(300px 220px at 50% 0%,#ec4899,#500724)}
+.f3{background:radial-gradient(300px 220px at 50% 0%,#22d3ee,#164e63)}
+.f4{background:radial-gradient(300px 220px at 50% 0%,#a3e635,#365314)}
+
+/* Logo thumbs */
+.logo-thumb{display:grid;place-items:center;background:radial-gradient(280px 200px at 50% 40%,#16263f,#0a1220)}
+.logo-mark{text-align:center}
+.logo-mark .glyph{width:86px;height:86px;margin:0 auto 12px;border-radius:24px;display:grid;place-items:center;
+  font-family:Sora,sans-serif;font-weight:800;font-size:2.2rem;color:#04101f}
+.logo-mark .lname{font-family:Sora,sans-serif;font-weight:800;letter-spacing:.22em;font-size:.92rem}
+.logo-mark .ltag{color:var(--dim);font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;font-weight:700}
+.g1{background:linear-gradient(135deg,#f5c451,#d97706)}
+.g2{background:linear-gradient(135deg,#22d3ee,#2563eb)}
+.g3{background:linear-gradient(135deg,#f9a8d4,#db2777)}
+.g4{background:linear-gradient(135deg,#a3e635,#16a34a);border-radius:50%!important}
+
+/* Video thumbs */
+.video-thumb{display:flex;flex-direction:column;justify-content:flex-end;padding:20px}
+.video-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.72))}
+.play{position:absolute;top:50%;left:50%;transform:translate(-50%,-62%);width:64px;height:64px;border-radius:50%;
+  background:rgba(255,255,255,.94);display:grid;place-items:center;z-index:2;box-shadow:0 14px 36px rgba(0,0,0,.45)}
+.play::before{content:"";border-left:18px solid #0b1220;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.video-thumb .vtitle{position:relative;z-index:2;font-family:Sora,sans-serif;font-weight:800;font-size:1.15rem}
+.video-thumb .vsub{position:relative;z-index:2;color:#cbd5e1;font-size:.85rem;font-weight:600}
+.v1{background:linear-gradient(160deg,#7e22ce,#1e1b4b)}
+.v2{background:linear-gradient(160deg,#0e7490,#082f49)}
+.v3{background:linear-gradient(160deg,#be123c,#4c0519)}
+.v4{background:linear-gradient(160deg,#b45309,#451a03)}
+
+/* Services */
+.svc .thumb{aspect-ratio:auto;padding:26px 22px 0}
+.svc-icon{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:1.6rem;background:rgba(34,211,238,.13);border:1px solid var(--line)}
+.svc ul{margin:0;padding:0;list-style:none;color:var(--muted);font-size:.95rem;display:grid;gap:6px}
+.svc li::before{content:"✓ ";color:var(--cyan);font-weight:800}
+
+/* Process */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.step .num{font-family:Sora,sans-serif;font-weight:800;font-size:2.4rem;color:transparent;
+  -webkit-text-stroke:1.5px var(--cyan);line-height:1}
+.step h3{margin:16px 0 8px;font-size:1.15rem}
+.step p{color:var(--muted);font-size:.96rem}
+
+/* Page heads (standalone portfolio pages) */
+.page-head{padding:64px 0 8px;position:relative;overflow:hidden}
+.page-head::before{content:"";position:absolute;inset:-30% -10% auto;height:420px;pointer-events:none;
+  background:radial-gradient(520px 320px at 18% 20%,rgba(59,130,246,.3),transparent 65%)}
+.page-head .wrap{position:relative}
+.crumb{color:var(--dim);font-weight:700;font-size:.9rem;margin-bottom:18px}
+.crumb button{background:none;border:0;color:var(--cyan);font-weight:800;padding:6px 2px;min-height:36px}
+.page-head h1{font-size:clamp(2.1rem,4.6vw,3.2rem);font-weight:800;margin-bottom:14px}
+.page-head .lede{margin-bottom:8px}
+.note{margin-top:30px;border:1px dashed rgba(245,196,81,.5);background:rgba(245,196,81,.07);border-radius:16px;
+  padding:18px 22px;color:#fde68a;font-weight:600}
+.note b{color:var(--gold)}
+
+/* Review + contact */
+.review-card{background:linear-gradient(150deg,#101d38,#0a1226);border:1px solid var(--line);border-radius:26px;
+  padding:44px;display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}
+.stars{color:var(--gold);font-size:1.5rem;letter-spacing:.2em}
+.review-card h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin:12px 0}
+.review-card p{color:var(--muted)}
+.gbtn{display:inline-flex;align-items:center;gap:12px;background:#fff;color:#1f2937;font-weight:800;
+  padding:16px 26px;border-radius:14px;border:0;min-height:56px;font-size:1rem}
+.gbtn .g{font-family:Sora,sans-serif;font-weight:800;font-size:1.3rem;
+  background:linear-gradient(90deg,#4285f4,#ea4335,#fbbc05,#34a853);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gbtn:disabled{opacity:.75;cursor:default}
+.soon{color:var(--dim);font-weight:700;font-size:.88rem;margin-top:12px}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.contact-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:block}
+a.contact-card:hover{border-color:rgba(34,211,238,.5)}
+.contact-card .ic{font-size:1.7rem}
+.contact-card h3{margin:12px 0 4px;font-size:1.05rem}
+.contact-card p{color:var(--muted);font-weight:700;word-break:break-word}
+.contact-card .go{color:var(--cyan);font-weight:800;font-size:.9rem}
+
+footer{border-top:1px solid var(--line);background:var(--bg2);padding:44px 0 54px}
+.foot{display:flex;flex-wrap:wrap;gap:26px;align-items:center;justify-content:space-between}
+.foot p{color:var(--dim);font-weight:600;font-size:.92rem}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px}
+.foot nav button{background:none;border:0;color:var(--muted);font-weight:700;padding:9px 12px;border-radius:9px;min-height:40px}
+.foot nav button:hover{color:var(--cyan)}
+
+/* ---------- Mobile ---------- */
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:44px}
+  .steps{grid-template-columns:1fr}
+  .review-card{grid-template-columns:1fr;padding:32px 26px}
+}
+@media (max-width:820px){
+  .burger{display:grid;place-items:center}
+  .hire{display:none}
+  .navlinks{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;
+    background:var(--bg2);border-bottom:1px solid var(--line);padding:14px 18px 20px;gap:4px}
+  .navlinks.open{display:flex}
+  .navlinks>a,.dropbtn{width:100%;justify-content:space-between;font-size:1.05rem;padding:13px 14px}
+  .menu{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;background:transparent;
+    padding:2px 0 6px 14px;display:none}
+  .dropdown.open .menu{display:block}
+  .dropdown:hover .menu{display:none}
+  .dropdown.open:hover .menu{display:block}
+  .mobile-hire{display:flex!important;margin-top:10px;justify-content:center}
+}
+.navlinks>a.mobile-hire{display:none}
+.float-chip{z-index:3}
+@media (max-width:520px){
+  .hero{padding:52px 0 56px}
+  section{padding:54px 0}
+  .chip-a{left:2px}.chip-b{right:2px}
+  .cta-row .btn{flex:1;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home" data-go="home"><span class="mark">S</span><span>Skylar <em>Tech</em></span></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="navlinks" id="navlinks" aria-label="Main">
+      <a href="#home" data-go="home" data-nav="home">Home</a>
+      <div class="dropdown" id="dropdown">
+        <button class="dropbtn" id="dropbtn" aria-haspopup="true" aria-expanded="false" data-nav="portfolio">Portfolio <span class="chev">▾</span></button>
+        <div class="menu" role="menu">
+          <a href="#websites" data-go="websites"><span class="ic">🌐</span><span>Websites<small>Business websites that bring clients</small></span></a>
+          <a href="#flyers" data-go="flyers"><span class="ic">🖼️</span><span>Flyers<small>Promo designs that stop the scroll</small></span></a>
+          <a href="#logos" data-go="logos"><span class="ic">✦</span><span>Logos<small>Brand marks people remember</small></span></a>
+          <a href="#ai-videos" data-go="ai-videos"><span class="ic">▶</span><span>AI Videos<small>Short videos that help you sell</small></span></a>
+        </div>
+      </div>
+      <a href="#services" data-go="home" data-scroll="services">Services</a>
+      <a href="#contact" data-go="home" data-scroll="contact">Contact</a>
+      <a class="hire mobile-hire" href="https://wa.me/2349060410154" target="_blank" rel="noopener">Hire Skylar Tech</a>
+    </nav>
+    <a class="hire" href="https://wa.me/2349060410154" target="_blank" rel="noopener">Hire Skylar Tech</a>
+  </div>
+</header>
+
+<main>
+<!-- ================= HOME ================= -->
+<div class="view" id="view-home">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="pill"><span class="dot"></span> Skylar Tech · Available for new projects</span>
+        <h1>Websites, flyers, logos &amp; AI videos that help your business <span class="grad">get clients.</span></h1>
+        <p class="lede">Skylar Tech designs the online face of your business — a website customers trust, flyers that stop the scroll, a logo people remember, and AI videos that sell while you sleep.</p>
+        <div class="cta-row">
+          <a class="btn btn-wa" href="https://wa.me/2349060410154" target="_blank" rel="noopener">💬 Chat on WhatsApp</a>
+          <a class="btn btn-ghost" href="#websites" data-go="websites">View portfolio ↓</a>
+        </div>
+        <div class="hero-points">
+          <span>Websites</span><span>Flyers</span><span>Logos</span><span>AI Videos</span><span>Based in Akure, working online</span>
+        </div>
+      </div>
+      <div class="mock" aria-hidden="true">
+        <div class="float-chip chip-b">🎬<span>AI Video<small>Ready to post</small></span></div>
+        <div class="browser">
+          <div class="browser-bar"><i></i><i></i><i></i><span class="url">yourbusiness.com</span></div>
+          <div class="browser-body">
+            <div class="tag">Skylar Tech Design</div>
+            <h3>Your business,<br>looking premium online.</h3>
+            <p>A clean website with your services, prices and a WhatsApp button customers can tap.</p>
+            <span class="mock-btn">Book on WhatsApp</span>
+            <div class="mock-cards"><div class="mc1"></div><div class="mc2"></div><div class="mc3"></div></div>
+          </div>
+        </div>
+        <div class="float-chip chip-a">🌐<span>New Website<small>Live &amp; taking bookings</small></span></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="alt" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">What Skylar Tech does</div>
+        <h2>Four services. One goal: more customers.</h2>
+        <p>Pick what your business needs today — or combine them into one strong brand. Tap a service to see samples.</p>
+      </div>
+      <div class="grid">
+        <a class="card svc" href="#websites" data-go="websites">
+          <div class="thumb"><div class="svc-icon">🌐</div></div>
+          <div class="card-body"><h3>Websites</h3>
+            <ul><li>Business &amp; booking websites</li><li>Online stores</li><li>WhatsApp ordering built in</li></ul>
+            <span class="card-link">See website samples →</span></div>
+        </a>
+        <a class="card svc" href="#flyers" data-go="flyers">
+          <div class="thumb"><div class="svc-icon">🖼️</div></div>
+          <div class="card-body"><h3>Flyers</h3>
+            <ul><li>Promo &amp; sales flyers</li><li>Social media designs</li><li>Event &amp; church flyers</li></ul>
+            <span class="card-link">See flyer samples →</span></div>
+        </a>
+        <a class="card svc" href="#logos" data-go="logos">
+          <div class="thumb"><div class="svc-icon">✦</div></div>
+          <div class="card-body"><h3>Logos</h3>
+            <ul><li>Clean, memorable brand marks</li><li>Profile-ready versions</li><li>Colours that fit your business</li></ul>
+            <span class="card-link">See logo samples →</span></div>
+        </a>
+        <a class="card svc" href="#ai-videos" data-go="ai-videos">
+          <div class="thumb"><div class="svc-icon">▶</div></div>
+          <div class="card-body"><h3>AI Videos</h3>
+            <ul><li>Product &amp; business promos</li><li>Faceless Shorts &amp; Reels</li><li>Presenter-style adverts</li></ul>
+            <span class="card-link">See AI video samples →</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">How it works</div>
+        <h2>From first message to finished design</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="num">01</div><h3>Tell Skylar Tech your goal</h3>
+          <p>Send a WhatsApp message with your business name and what you need — a website, flyer, logo or AI video.</p></div>
+        <div class="step"><div class="num">02</div><h3>See your design</h3>
+          <p>Skylar Tech designs it and sends you a preview. You check it, ask for changes, and we polish it together.</p></div>
+        <div class="step"><div class="num">03</div><h3>Launch &amp; get clients</h3>
+          <p>Your website goes live, your flyer gets posted, your video starts selling. Customers reach you on WhatsApp.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="review-card">
+        <div>
+          <div class="stars" aria-hidden="true">★★★★★</div>
+          <h2>Worked with Skylar Tech?</h2>
+          <p>Your honest Google review helps other businesses find Skylar Tech — and helps Skylar Tech keep improving. Real reviews only, from real clients.</p>
+        </div>
+        <div>
+          <button class="gbtn" type="button" disabled aria-disabled="true"><span class="g">G</span> Leave a Google Review</button>
+          <p class="soon">Google review link coming soon — Skylar Tech's Google profile is being verified.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Contact Skylar Tech</div>
+        <h2>Let's build something that sells</h2>
+        <p>Fastest reply is on WhatsApp. You can also find Skylar Tech on these platforms:</p>
+      </div>
+      <div class="contact-grid">
+        <a class="contact-card" href="https://wa.me/2349060410154" target="_blank" rel="noopener">
+          <div class="ic">💬</div><h3>WhatsApp</h3><p>0906 041 0154</p><span class="go">Start a chat →</span></a>
+        <a class="contact-card" href="https://www.fiverr.com/s/p3lx6VY" target="_blank" rel="noopener">
+          <div class="ic">🟢</div><h3>Fiverr</h3><p>Skylar Tech gigs</p><span class="go">Order on Fiverr →</span></a>
+        <div class="contact-card"><div class="ic">📸</div><h3>Instagram</h3><p>@skyla_rtech</p></div>
+        <div class="contact-card"><div class="ic">🎵</div><h3>TikTok</h3><p>@skylartech.website</p></div>
+        <div class="contact-card"><div class="ic">📌</div><h3>Pinterest</h3><p>Skylar123tech</p></div>
+        <div class="contact-card"><div class="ic">📍</div><h3>Service area</h3><p>Akure, Ondo State · Online worldwide</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= WEBSITES ================= -->
+<div class="view" id="view-websites">
+  <div class="page-head"><div class="wrap">
+    <div class="crumb"><button data-go="home">Home</button> / Portfolio / Websites</div>
+    <h1>Websites by Skylar Tech</h1>
+    <p class="lede">Business websites that look premium, load fast on phones, and turn visitors into WhatsApp chats and bookings.</p>
+    <div class="note"><b>Sample designs</b> — the cards below are Skylar Tech sample concepts. Past client websites will be added to this page.</div>
+  </div></div>
+  <section><div class="wrap"><div class="grid">
+    <article class="card"><div class="thumb site-thumb t-salon"><span class="sample-tag">Sample</span>
+      <div class="snav"><span>GLOW STUDIO</span><i></i></div><h4>Hair that turns heads.</h4>
+      <p>Services, prices and online booking for a beauty salon.</p><span class="sbtn">Book appointment</span><div class="simg"></div></div>
+      <div class="card-body"><h3>Salon &amp; Beauty Website</h3><p>Service menu, price list, gallery and a booking button that opens WhatsApp.</p></div></article>
+    <article class="card"><div class="thumb site-thumb t-cafe"><span class="sample-tag">Sample</span>
+      <div class="snav"><span>THE DAILY CUP</span><i></i></div><h4>Fresh coffee, every morning.</h4>
+      <p>Menu, opening hours and directions for a café.</p><span class="sbtn">See the menu</span><div class="simg"></div></div>
+      <div class="card-body"><h3>Café &amp; Restaurant Website</h3><p>Menu, opening hours, location and tap-to-call — everything a hungry customer needs.</p></div></article>
+    <article class="card"><div class="thumb site-thumb t-skin"><span class="sample-tag">Sample</span>
+      <div class="snav"><span>PURE SKIN</span><i></i></div><h4>Skincare that actually works.</h4>
+      <p>Product store with prices and WhatsApp ordering.</p><span class="sbtn">Shop products</span><div class="simg"></div></div>
+      <div class="card-body"><h3>Skincare Online Store</h3><p>Product pages with prices, “available now” labels and one-tap WhatsApp orders.</p></div></article>
+    <article class="card"><div class="thumb site-thumb t-clinic"><span class="sample-tag">Sample</span>
+      <div class="snav"><span>MEDCARE</span><i></i></div><h4>Talk to a doctor online.</h4>
+      <p>Consultation booking with clear, honest pricing.</p><span class="sbtn">Book consultation</span><div class="simg"></div></div>
+      <div class="card-body"><h3>Clinic &amp; Consultation Website</h3><p>Services, consultation fees and booking — built to earn patient trust.</p></div></article>
+    <article class="card"><div class="thumb site-thumb t-shop"><span class="sample-tag">Sample</span>
+      <div class="snav"><span>URBAN THREADS</span><i></i></div><h4>New drops every Friday.</h4>
+      <p>Fashion store with sizes, prices and delivery info.</p><span class="sbtn">Shop the drop</span><div class="simg"></div></div>
+      <div class="card-body"><h3>Fashion E-commerce Website</h3><p>Bold product showcase that makes a small clothing brand look big.</p></div></article>
+    <article class="card"><div class="thumb site-thumb t-food"><span class="sample-tag">Sample</span>
+      <div class="snav"><span>TASTE BUDS</span><i></i></div><h4>Hot meals, delivered fast.</h4>
+      <p>Food menu with WhatsApp ordering in two taps.</p><span class="sbtn">Order now</span><div class="simg"></div></div>
+      <div class="card-body"><h3>Food &amp; Delivery Website</h3><p>Menu, prices and delivery areas — orders land straight in WhatsApp.</p></div></article>
+  </div>
+  <div class="cta-row"><a class="btn btn-wa" href="https://wa.me/2349060410154" target="_blank" rel="noopener">💬 I want a website like this</a></div>
+  </div></section>
+</div>
+
+<!-- ================= FLYERS ================= -->
+<div class="view" id="view-flyers">
+  <div class="page-head"><div class="wrap">
+    <div class="crumb"><button data-go="home">Home</button> / Portfolio / Flyers</div>
+    <h1>Flyers by Skylar Tech</h1>
+    <p class="lede">Bold promo flyers for WhatsApp status, Instagram, Facebook and print — designed to stop the scroll and start orders.</p>
+    <div class="note"><b>Sample designs</b> — the cards below are Skylar Tech sample concepts. Past client flyers will be added to this page.</div>
+  </div></div>
+  <section><div class="wrap"><div class="grid">
+    <article class="card"><div class="thumb flyer-thumb f1"><span class="sample-tag">Sample</span>
+      <div class="big">50% OFF<br>SALE</div><div class="sub">This weekend only</div><span class="price">Shop now →</span></div>
+      <div class="card-body"><h3>Sales Promo Flyer</h3><p>Big offer, clear deadline, one action — made for WhatsApp status and Instagram.</p></div></article>
+    <article class="card"><div class="thumb flyer-thumb f2"><span class="sample-tag">Sample</span>
+      <div class="big">GRAND<br>OPENING</div><div class="sub">New salon in town 💅</div><span class="price">Book your seat</span></div>
+      <div class="card-body"><h3>Grand Opening Flyer</h3><p>Announce a new shop or salon with colour and confidence.</p></div></article>
+    <article class="card"><div class="thumb flyer-thumb f3"><span class="sample-tag">Sample</span>
+      <div class="big">NEW<br>WEBSITE?</div><div class="sub">Skylar Tech builds it</div><span class="price">Chat us today</span></div>
+      <div class="card-body"><h3>Service Advert Flyer</h3><p>One clear service, one clear contact — no clutter, just clients.</p></div></article>
+    <article class="card"><div class="thumb flyer-thumb f4"><span class="sample-tag">Sample</span>
+      <div class="big">FRESH<br>DAILY</div><div class="sub">Farm produce, delivered</div><span class="price">Order on WhatsApp</span></div>
+      <div class="card-body"><h3>Product Flyer</h3><p>Show the product, name the benefit, give the order button.</p></div></article>
+  </div>
+  <div class="cta-row"><a class="btn btn-wa" href="https://wa.me/2349060410154" target="_blank" rel="noopener">💬 I want a flyer like this</a></div>
+  </div></section>
+</div>
+
+<!-- ================= LOGOS ================= -->
+<div class="view" id="view-logos">
+  <div class="page-head"><div class="wrap">
+    <div class="crumb"><button data-go="home">Home</button> / Portfolio / Logos</div>
+    <h1>Logos by Skylar Tech</h1>
+    <p class="lede">Clean brand marks that look sharp on your profile picture, flyers, packaging and website.</p>
+    <div class="note"><b>Sample designs</b> — the cards below are Skylar Tech sample concepts. Past client logos will be added to this page.</div>
+  </div></div>
+  <section><div class="wrap"><div class="grid">
+    <article class="card"><div class="thumb logo-thumb"><span class="sample-tag">Sample</span>
+      <div class="logo-mark"><div class="glyph g1">A</div><div class="lname">APEX</div><div class="ltag">Consulting</div></div></div>
+      <div class="card-body"><h3>Corporate Monogram</h3><p>A strong letter mark with gold tones for a premium, trustworthy feel.</p></div></article>
+    <article class="card"><div class="thumb logo-thumb"><span class="sample-tag">Sample</span>
+      <div class="logo-mark"><div class="glyph g2">S</div><div class="lname">SKYLAR</div><div class="ltag">Tech</div></div></div>
+      <div class="card-body"><h3>Tech Brand Mark</h3><p>Blue gradient letter mark — modern, digital and easy to recognise.</p></div></article>
+    <article class="card"><div class="thumb logo-thumb"><span class="sample-tag">Sample</span>
+      <div class="logo-mark"><div class="glyph g3">L</div><div class="lname">LUXE</div><div class="ltag">Beauty</div></div></div>
+      <div class="card-body"><h3>Beauty Brand Mark</h3><p>Soft pink tones and elegant type for salons and skincare brands.</p></div></article>
+    <article class="card"><div class="thumb logo-thumb"><span class="sample-tag">Sample</span>
+      <div class="logo-mark"><div class="glyph g4">F</div><div class="lname">FRESH</div><div class="ltag">Foods</div></div></div>
+      <div class="card-body"><h3>Food Brand Mark</h3><p>Fresh green circle mark that pops on packaging and delivery bags.</p></div></article>
+  </div>
+  <div class="cta-row"><a class="btn btn-wa" href="https://wa.me/2349060410154" target="_blank" rel="noopener">💬 I want a logo like this</a></div>
+  </div></section>
+</div>
+
+<!-- ================= AI VIDEOS ================= -->
+<div class="view" id="view-ai-videos">
+  <div class="page-head"><div class="wrap">
+    <div class="crumb"><button data-go="home">Home</button> / Portfolio / AI Videos</div>
+    <h1>AI Videos by Skylar Tech</h1>
+    <p class="lede">Short AI videos for TikTok, Reels and Shorts that show your product, tell your story and bring in orders.</p>
+    <div class="note"><b>Sample concepts</b> — the cards below show the styles Skylar Tech produces. Past client videos will be added to this page.</div>
+  </div></div>
+  <section><div class="wrap"><div class="grid">
+    <article class="card"><div class="thumb video-thumb v1"><span class="sample-tag">Sample</span><div class="play"></div>
+      <div class="vtitle">Product Commercial</div><div class="vsub">Your product, centre stage</div></div>
+      <div class="card-body"><h3>AI Product Commercial</h3><p>A polished advert-style video that makes one product look irresistible.</p></div></article>
+    <article class="card"><div class="thumb video-thumb v2"><span class="sample-tag">Sample</span><div class="play"></div>
+      <div class="vtitle">Business Promo</div><div class="vsub">Tell customers why you</div></div>
+      <div class="card-body"><h3>AI Business Promo</h3><p>Introduce your shop, salon or service in under a minute.</p></div></article>
+    <article class="card"><div class="thumb video-thumb v3"><span class="sample-tag">Sample</span><div class="play"></div>
+      <div class="vtitle">Presenter Advert</div><div class="vsub">A face that sells for you</div></div>
+      <div class="card-body"><h3>AI Presenter Video</h3><p>A presenter explains your offer in clear English — no camera needed.</p></div></article>
+    <article class="card"><div class="thumb video-thumb v4"><span class="sample-tag">Sample</span><div class="play"></div>
+      <div class="vtitle">Faceless Shorts</div><div class="vsub">Daily content, no filming</div></div>
+      <div class="card-body"><h3>Faceless Shorts &amp; Reels</h3><p>Story-style short videos that grow a page without showing your face.</p></div></article>
+  </div>
+  <div class="cta-row"><a class="btn btn-wa" href="https://wa.me/2349060410154" target="_blank" rel="noopener">💬 I want an AI video like this</a></div>
+  </div></section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#home" data-go="home"><span class="mark">S</span><span>Skylar <em>Tech</em></span></a>
+    <nav aria-label="Footer">
+      <button data-go="home">Home</button>
+      <button data-go="websites">Websites</button>
+      <button data-go="flyers">Flyers</button>
+      <button data-go="logos">Logos</button>
+      <button data-go="ai-videos">AI Videos</button>
+    </nav>
+    <p>© Skylar Tech · Websites · Flyers · Logos · AI Videos<br>WhatsApp 0906 041 0154 · Akure, Ondo State</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var views=["home","websites","flyers","logos","ai-videos"];
+  var navlinks=document.getElementById("navlinks");
+  var burger=document.getElementById("burger");
+  var dropdown=document.getElementById("dropdown");
+  var dropbtn=document.getElementById("dropbtn");
+
+  function show(id,scrollTo){
+    if(views.indexOf(id)===-1) id="home";
+    views.forEach(function(v){
+      document.getElementById("view-"+v).classList.toggle("on",v===id);
+    });
+    document.querySelectorAll("[data-nav]").forEach(function(el){
+      var key=el.getAttribute("data-nav");
+      el.classList.toggle("active", key===id || (key==="portfolio" && id!=="home"));
+    });
+    navlinks.classList.remove("open");
+    burger.setAttribute("aria-expanded","false");
+    dropdown.classList.remove("open");
+    dropbtn.setAttribute("aria-expanded","false");
+    if(scrollTo){
+      var t=document.getElementById(scrollTo);
+      if(t){ t.scrollIntoView({behavior:"smooth"}); return; }
+    }
+    window.scrollTo(0,0);
+  }
+
+  document.querySelectorAll("[data-go]").forEach(function(el){
+    el.addEventListener("click",function(e){
+      e.preventDefault();
+      var id=el.getAttribute("data-go");
+      var scroll=el.getAttribute("data-scroll");
+      if(location.hash!=="#"+id) history.pushState(null,"","#"+id);
+      show(id,scroll);
+    });
+  });
+
+  burger.addEventListener("click",function(){
+    var open=navlinks.classList.toggle("open");
+    burger.setAttribute("aria-expanded",open?"true":"false");
+  });
+
+  dropbtn.addEventListener("click",function(){
+    var open=dropdown.classList.toggle("open");
+    dropbtn.setAttribute("aria-expanded",open?"true":"false");
+  });
+
+  document.addEventListener("click",function(e){
+    if(!dropdown.contains(e.target)){
+      dropdown.classList.remove("open");
+      dropbtn.setAttribute("aria-expanded","false");
+    }
+  });
+
+  window.addEventListener("hashchange",function(){
+    show((location.hash||"#home").slice(1));
+  });
+
+  show((location.hash||"#home").slice(1));
+})();
+</script>
+</body>
+</html>
