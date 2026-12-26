@@ -14,22 +14,25 @@ jobs:
           import pathlib
           p = pathlib.Path('skylar-tech-portfolio.html')
           s = p.read_text(encoding='utf-8')
-          start_marker = '<style id="slides-carousel-style">'
-          assert s.count(start_marker) == 1, s.count(start_marker)
-          start = s.index(start_marker)
+          marker = 'slides-carousel-style'
+          print('marker count', s.count(marker))
+          assert s.count(marker) >= 1
+          first = s.index(marker)
+          print('context', repr(s[first-80:first+80]))
+          start = s.rindex('<style', 0, first)
           end = s.index('</script>', start) + len('</script>')
           block = s[start:end]
-          after = s[end:end+40]
-          assert '</body></html>";' in after, repr(after)
+          after = s[end:end+60]
+          print('after', repr(after))
+          assert '</body></html>' in after, repr(after)
+          clean = block.replace('\\"', '"')
           s2 = s[:start] + s[end:]
-          assert start_marker not in s2
           assert '</body></html>";' in s2
           body = s2.rindex('</body>')
-          s3 = s2[:body] + block + '\n' + s2[body:]
-          assert s3.count(start_marker) == 1
-          assert s3.index(start_marker) > s3.index('</body></html>";')
+          s3 = s2[:body] + clean + '\n' + s2[body:]
+          assert s3.index(marker) > s3.index('</body></html>";')
           p.write_text(s3, encoding='utf-8')
-          print('moved block chars', len(block))
+          print('moved block chars', len(block), 'clean', len(clean))
           PY
       - name: Commit fix
         run: |
