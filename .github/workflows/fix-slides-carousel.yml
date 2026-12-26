@@ -8,31 +8,34 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Move carousel block before closing body
+      - name: Restore profile string and syntax-check scripts
         run: |
           python3 - <<'PY'
-          import pathlib
+          import pathlib, re, subprocess
           p = pathlib.Path('skylar-tech-portfolio.html')
           s = p.read_text(encoding='utf-8')
-          marker = 'slides-carousel-css'
-          print('marker count', s.count(marker))
-          assert s.count(marker) >= 1
-          first = s.index(marker)
-          print('context', repr(s[first-80:first+80]))
-          start = s.rindex('<style', 0, first)
-          end = s.index('</script>', start) + len('</script>')
-          block = s[start:end]
-          after = s[end:end+60]
-          print('after', repr(after))
-          assert '</body></html>' in after, repr(after)
-          clean = block.replace('\\"', '"')
-          s2 = s[:start] + s[end:]
-          assert '</body></html>";' in s2
-          body = s2.rindex('</body>')
-          s3 = s2[:body] + clean + '\n' + s2[body:]
-          assert s3.index(marker) > s3.index('</body></html>";')
-          p.write_text(s3, encoding='utf-8')
-          print('moved block chars', len(block), 'clean', len(clean))
+          old = 'worldwide.</p>' + chr(10) + '</body></html>";'
+          new = 'worldwide.</p></body></html>";'
+          print('old count', s.count(old))
+          assert s.count(old) == 1
+          s = s.replace(old, new)
+          assert 'slides-carousel-css' in s
+          assert s.index('slides-carousel-css') > s.index(new)
+          p.write_text(s, encoding='utf-8')
+          scripts = re.findall(r'<script([^>]*)>(.*?)</script>', s, re.S)
+          print('scripts', len(scripts))
+          for i,(attrs,code) in enumerate(scripts):
+              if 'src=' in attrs or 'ld+json' in attrs:
+                  print(i, 'skip', attrs[:80])
+                  continue
+              f = pathlib.Path(f'/tmp/s{i}.js')
+              f.write_text(code, encoding='utf-8')
+              r = subprocess.run(['node','--check',str(f)], capture_output=True, text=True)
+              print(i, len(code), r.returncode)
+              if r.returncode:
+                  print(r.stderr[:3000])
+                  raise SystemExit(1)
+          print('all scripts syntax OK')
           PY
       - name: Commit fix
         run: |
@@ -40,5 +43,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add skylar-tech-portfolio.html
           git diff --cached --stat
-          git commit -m "Fix slides carousel placement before closing body"
+          git commit -m "Restore profile string after carousel move"
           git push
