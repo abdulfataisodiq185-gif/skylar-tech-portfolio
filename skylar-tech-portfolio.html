@@ -3697,79 +3697,7 @@ a.thumb-link:hover .tap-live{filter:brightness(1.25)}
       "<h2>Contact</h2><p>WhatsApp: 0906 041 0154<br>Email: skylartech123@gmail.com<br>Website: https://skylar-tech-portfolio.vercel.app/<br>" +
       "Instagram: @skyla_rtech · TikTok: @skylartech.website · Fiverr: Skylar Tech (5.0 rating, 6 reviews)</p>" +
       "<p>Service area: Akure, Ondo State, Nigeria · Online worldwide.</p>
-<style id="slides-carousel-css">
-/* Slides horizontal carousel + fade match-move + MP4 video slides (26 Dec) */
-#view-presentation-slides .grid[data-grid="presentation-slides"]{display:flex!important;overflow-x:auto;overflow-y:hidden;gap:22px;padding:10px 4px 26px;scroll-snap-type:x mandatory;scrollbar-width:thin;-webkit-overflow-scrolling:touch;cursor:grab}
-#view-presentation-slides .grid[data-grid="presentation-slides"]:active{cursor:grabbing}
-#view-presentation-slides .grid[data-grid="presentation-slides"]>*{flex:0 0 min(430px,86vw);scroll-snap-align:start}
-.slide-stage{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:16/8;background:#050b16;border:1px solid var(--line2);margin:0 0 22px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
-.slide-stage .stage-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08) translateX(2.5%);transition:opacity 1.1s ease,transform 3.2s ease}
-.slide-stage .stage-img.on{opacity:1;transform:scale(1) translateX(0)}
-.slide-stage .stage-cap{position:absolute;left:24px;bottom:20px;z-index:3;color:#fff;text-shadow:0 4px 22px rgba(0,0,0,.8)}
-.slide-stage .stage-cap b{display:block;font-size:clamp(1.2rem,3vw,2rem)}
-.slide-stage .stage-cap span{color:var(--cyan);font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:.7rem}
-.slide-stage:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(2,6,16,.88));pointer-events:none}
-.slide-nav{display:flex;gap:10px;justify-content:flex-end;margin:0 0 12px}
-.slide-nav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);background:rgba(10,25,47,.9);color:#fff;font-size:20px;cursor:pointer}
-.slide-videos{display:flex;gap:20px;overflow-x:auto;padding:6px 4px 24px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
-.slide-video{flex:0 0 min(520px,90vw);scroll-snap-align:start;border-radius:20px;overflow:hidden;background:#050b16;border:1px solid var(--line2);position:relative}
-.slide-video video{width:100%;aspect-ratio:16/9;display:block;object-fit:cover}
-.slide-video .sv-cap{padding:14px 18px;color:#e2ecfa;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.slide-video .sv-cap b{font-size:1rem}.slide-video .sv-cap span{color:var(--cyan);font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
-.sound-btn{position:absolute;top:14px;right:14px;z-index:4;border:1px solid rgba(255,255,255,.4);background:rgba(3,10,22,.82);color:#fff;border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer;backdrop-filter:blur(8px)}
-@media(max-width:640px){.slide-stage{aspect-ratio:16/10}}
-</style>
-<script id="slides-carousel-js">
-(function(){
-function init(){
- var grid=document.querySelector('#view-presentation-slides .grid[data-grid="presentation-slides"]');
- if(!grid||grid.dataset.carousel)return; grid.dataset.carousel="1";
- var wrap=grid.parentNode;
- var stage=document.createElement('div');stage.className='slide-stage';stage.setAttribute('aria-label','Featured presentation slides fading slideshow');
- stage.innerHTML='<div class="stage-cap"><span>Sample Slides · Sliding Showcase</span><b id="stageTitle">Premium Presentation Slides</b></div>';
- var nav=document.createElement('div');nav.className='slide-nav';
- nav.innerHTML='<button aria-label="Previous slides" id="slidePrev">&#8592;</button><button aria-label="Next slides" id="slideNext">&#8594;</button>';
- var vids=document.createElement('div');vids.className='slide-videos';
- var V=[["wedding-events","Wedding & Events Pitch"],["cleaning-services","Cleaning Services Profile"],["travel-tour","Travel & Tour Pitch"],["construction","Construction Company Profile"]];
- vids.innerHTML=V.map(function(v){return '<div class="slide-video"><button class="sound-btn" type="button">🔇 Tap for sound</button><video src="assets/slides-video/'+v[0]+'.mp4" autoplay muted loop playsinline preload="metadata"></video><div class="sv-cap"><b>'+v[1]+'</b><span>MP4 Slide · Sample</span></div></div>'}).join('');
- var chips=wrap.querySelector('[data-chips="presentation-slides"]');
- wrap.insertBefore(stage,chips||grid); wrap.insertBefore(vids,chips||grid); wrap.insertBefore(nav,grid);
- vids.querySelectorAll('.slide-video').forEach(function(card){
-   var v=card.querySelector('video'),b=card.querySelector('.sound-btn');
-   b.addEventListener('click',function(e){e.stopPropagation();v.muted=!v.muted;if(!v.muted){v.volume=.7;v.play()}b.textContent=v.muted?'🔇 Tap for sound':'🔊 Sound on'});
-   v.addEventListener('click',function(){b.click()});
- });
- function step(dir){grid.scrollBy({left:dir*Math.min(460,grid.clientWidth*.85),behavior:'smooth'})}
- nav.querySelector('#slidePrev').onclick=function(){step(-1)};
- nav.querySelector('#slideNext').onclick=function(){step(1)};
- var paused=false,timer=null;
- function auto(){timer=setInterval(function(){if(paused||document.hidden)return;
-   if(grid.scrollLeft+grid.clientWidth>=grid.scrollWidth-30){grid.scrollTo({left:0,behavior:'smooth'})}else{step(1)}},3400)}
- ['mouseenter','touchstart','pointerdown'].forEach(function(ev){grid.addEventListener(ev,function(){paused=true},{passive:true})});
- ['mouseleave','touchend','pointerup'].forEach(function(ev){grid.addEventListener(ev,function(){setTimeout(function(){paused=false},2500)},{passive:true})});
- // drag
- var down=false,sx=0,sl=0;
- grid.addEventListener('pointerdown',function(e){down=true;sx=e.clientX;sl=grid.scrollLeft});
- window.addEventListener('pointermove',function(e){if(down)grid.scrollLeft=sl-(e.clientX-sx)});
- window.addEventListener('pointerup',function(){down=false});
- auto();
- // featured fade / match-move from card images (normal slide covers)
- function buildStage(){
-   var imgs=[].slice.call(grid.querySelectorAll('img')).filter(function(i){return i.src}).slice(0,10);
-   if(!imgs.length)return;
-   stage.querySelectorAll('.stage-img').forEach(function(x){x.remove()});
-   imgs.forEach(function(src,i){var im=document.createElement('img');im.className='stage-img'+(i==0?' on':'');im.src=src.src;im.alt=src.alt||'Sample presentation slide';stage.insertBefore(im,stage.firstChild)});
-   var idx=0,title=stage.querySelector('#stageTitle');
-   setInterval(function(){var all=stage.querySelectorAll('.stage-img');if(all.length<2)return;
-     all[idx].classList.remove('on');idx=(idx+1)%all.length;all[idx].classList.add('on');
-     if(imgs[idx].alt)title.textContent=imgs[idx].alt;},3600);
- }
- setTimeout(buildStage,600); setTimeout(buildStage,2500);
-}
-if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);
-setTimeout(init,1200);
-})();
-</script>
+
 </body></html>";
     var blob = new Blob([html], {type:"text/html"});
     var a = document.createElement("a");
@@ -3912,6 +3840,79 @@ setTimeout(init,1200);
   setTimeout(hideLoader, 1100);
   routeFromHash();
   onScroll();
+})();
+</script>
+<style id="slides-carousel-css">
+/* Slides horizontal carousel + fade match-move + MP4 video slides (26 Dec) */
+#view-presentation-slides .grid[data-grid="presentation-slides"]{display:flex!important;overflow-x:auto;overflow-y:hidden;gap:22px;padding:10px 4px 26px;scroll-snap-type:x mandatory;scrollbar-width:thin;-webkit-overflow-scrolling:touch;cursor:grab}
+#view-presentation-slides .grid[data-grid="presentation-slides"]:active{cursor:grabbing}
+#view-presentation-slides .grid[data-grid="presentation-slides"]>*{flex:0 0 min(430px,86vw);scroll-snap-align:start}
+.slide-stage{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:16/8;background:#050b16;border:1px solid var(--line2);margin:0 0 22px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.slide-stage .stage-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08) translateX(2.5%);transition:opacity 1.1s ease,transform 3.2s ease}
+.slide-stage .stage-img.on{opacity:1;transform:scale(1) translateX(0)}
+.slide-stage .stage-cap{position:absolute;left:24px;bottom:20px;z-index:3;color:#fff;text-shadow:0 4px 22px rgba(0,0,0,.8)}
+.slide-stage .stage-cap b{display:block;font-size:clamp(1.2rem,3vw,2rem)}
+.slide-stage .stage-cap span{color:var(--cyan);font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:.7rem}
+.slide-stage:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(2,6,16,.88));pointer-events:none}
+.slide-nav{display:flex;gap:10px;justify-content:flex-end;margin:0 0 12px}
+.slide-nav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);background:rgba(10,25,47,.9);color:#fff;font-size:20px;cursor:pointer}
+.slide-videos{display:flex;gap:20px;overflow-x:auto;padding:6px 4px 24px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.slide-video{flex:0 0 min(520px,90vw);scroll-snap-align:start;border-radius:20px;overflow:hidden;background:#050b16;border:1px solid var(--line2);position:relative}
+.slide-video video{width:100%;aspect-ratio:16/9;display:block;object-fit:cover}
+.slide-video .sv-cap{padding:14px 18px;color:#e2ecfa;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.slide-video .sv-cap b{font-size:1rem}.slide-video .sv-cap span{color:var(--cyan);font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.sound-btn{position:absolute;top:14px;right:14px;z-index:4;border:1px solid rgba(255,255,255,.4);background:rgba(3,10,22,.82);color:#fff;border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer;backdrop-filter:blur(8px)}
+@media(max-width:640px){.slide-stage{aspect-ratio:16/10}}
+</style>
+<script id="slides-carousel-js">
+(function(){
+function init(){
+ var grid=document.querySelector('#view-presentation-slides .grid[data-grid="presentation-slides"]');
+ if(!grid||grid.dataset.carousel)return; grid.dataset.carousel="1";
+ var wrap=grid.parentNode;
+ var stage=document.createElement('div');stage.className='slide-stage';stage.setAttribute('aria-label','Featured presentation slides fading slideshow');
+ stage.innerHTML='<div class="stage-cap"><span>Sample Slides · Sliding Showcase</span><b id="stageTitle">Premium Presentation Slides</b></div>';
+ var nav=document.createElement('div');nav.className='slide-nav';
+ nav.innerHTML='<button aria-label="Previous slides" id="slidePrev">&#8592;</button><button aria-label="Next slides" id="slideNext">&#8594;</button>';
+ var vids=document.createElement('div');vids.className='slide-videos';
+ var V=[["wedding-events","Wedding & Events Pitch"],["cleaning-services","Cleaning Services Profile"],["travel-tour","Travel & Tour Pitch"],["construction","Construction Company Profile"]];
+ vids.innerHTML=V.map(function(v){return '<div class="slide-video"><button class="sound-btn" type="button">🔇 Tap for sound</button><video src="assets/slides-video/'+v[0]+'.mp4" autoplay muted loop playsinline preload="metadata"></video><div class="sv-cap"><b>'+v[1]+'</b><span>MP4 Slide · Sample</span></div></div>'}).join('');
+ var chips=wrap.querySelector('[data-chips="presentation-slides"]');
+ wrap.insertBefore(stage,chips||grid); wrap.insertBefore(vids,chips||grid); wrap.insertBefore(nav,grid);
+ vids.querySelectorAll('.slide-video').forEach(function(card){
+   var v=card.querySelector('video'),b=card.querySelector('.sound-btn');
+   b.addEventListener('click',function(e){e.stopPropagation();v.muted=!v.muted;if(!v.muted){v.volume=.7;v.play()}b.textContent=v.muted?'🔇 Tap for sound':'🔊 Sound on'});
+   v.addEventListener('click',function(){b.click()});
+ });
+ function step(dir){grid.scrollBy({left:dir*Math.min(460,grid.clientWidth*.85),behavior:'smooth'})}
+ nav.querySelector('#slidePrev').onclick=function(){step(-1)};
+ nav.querySelector('#slideNext').onclick=function(){step(1)};
+ var paused=false,timer=null;
+ function auto(){timer=setInterval(function(){if(paused||document.hidden)return;
+   if(grid.scrollLeft+grid.clientWidth>=grid.scrollWidth-30){grid.scrollTo({left:0,behavior:'smooth'})}else{step(1)}},3400)}
+ ['mouseenter','touchstart','pointerdown'].forEach(function(ev){grid.addEventListener(ev,function(){paused=true},{passive:true})});
+ ['mouseleave','touchend','pointerup'].forEach(function(ev){grid.addEventListener(ev,function(){setTimeout(function(){paused=false},2500)},{passive:true})});
+ // drag
+ var down=false,sx=0,sl=0;
+ grid.addEventListener('pointerdown',function(e){down=true;sx=e.clientX;sl=grid.scrollLeft});
+ window.addEventListener('pointermove',function(e){if(down)grid.scrollLeft=sl-(e.clientX-sx)});
+ window.addEventListener('pointerup',function(){down=false});
+ auto();
+ // featured fade / match-move from card images (normal slide covers)
+ function buildStage(){
+   var imgs=[].slice.call(grid.querySelectorAll('img')).filter(function(i){return i.src}).slice(0,10);
+   if(!imgs.length)return;
+   stage.querySelectorAll('.stage-img').forEach(function(x){x.remove()});
+   imgs.forEach(function(src,i){var im=document.createElement('img');im.className='stage-img'+(i==0?' on':'');im.src=src.src;im.alt=src.alt||'Sample presentation slide';stage.insertBefore(im,stage.firstChild)});
+   var idx=0,title=stage.querySelector('#stageTitle');
+   setInterval(function(){var all=stage.querySelectorAll('.stage-img');if(all.length<2)return;
+     all[idx].classList.remove('on');idx=(idx+1)%all.length;all[idx].classList.add('on');
+     if(imgs[idx].alt)title.textContent=imgs[idx].alt;},3600);
+ }
+ setTimeout(buildStage,600); setTimeout(buildStage,2500);
+}
+if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);
+setTimeout(init,1200);
 })();
 </script>
 </body>
