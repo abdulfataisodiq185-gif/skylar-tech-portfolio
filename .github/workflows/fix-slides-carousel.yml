@@ -14,7 +14,7 @@ jobs:
           import pathlib
           p = pathlib.Path('skylar-tech-portfolio.html')
           s = p.read_text(encoding='utf-8')
-          marker = 'slides-carousel-style'
+          marker = 'slides-carousel-css'
           print('marker count', s.count(marker))
           assert s.count(marker) >= 1
           first = s.index(marker)
