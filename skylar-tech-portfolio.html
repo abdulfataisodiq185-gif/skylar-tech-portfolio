@@ -597,6 +597,17 @@ footer h3{font-size:.92rem;letter-spacing:.22em;text-transform:uppercase;margin-
   background:var(--cyan);color:#03121f;font-weight:800;font-size:.8rem;padding:9px 13px;border-radius:999px;white-space:nowrap}
 .case-thumb .thumb,#caseThumb .thumb{aspect-ratio:16/8.5;border-radius:24px;border:1px solid var(--line)}
 .ba-cap{color:var(--dim);font-weight:700;font-size:.9rem;margin-top:14px;text-align:center}
+/* Before/after auto-sliding + always-visible labels (26 Dec) */
+.ba-labels{position:absolute;top:16px;left:16px;right:16px;z-index:3;display:flex;justify-content:space-between;pointer-events:none}
+.ba-label{font-weight:900;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#fff;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(3,10,22,.62);backdrop-filter:blur(8px);transition:opacity .35s ease,transform .35s ease,background .35s ease}
+.ba-label-after{background:rgba(2,132,199,.78);border-color:rgba(125,211,252,.8)}
+.ba-label.dim{opacity:.45;transform:scale(.94)}
+.ba-pct{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:3;pointer-events:none;font-weight:900;font-size:.78rem;letter-spacing:.08em;color:#03121f;background:var(--cyan);padding:7px 13px;border-radius:999px;box-shadow:0 10px 28px rgba(34,211,238,.45);white-space:nowrap}
+.ba input[type=range]{z-index:4}
+.ba-handle{z-index:3;transition:box-shadow .3s ease}
+.ba.ba-auto .ba-handle{box-shadow:0 0 26px rgba(34,211,238,1)}
+.ba-pane .ba-tag{display:none}
+@media(max-width:640px){.ba{aspect-ratio:4/3.4}.ba-labels{top:12px;left:12px;right:12px}.ba-label{font-size:.62rem;padding:7px 10px;letter-spacing:.16em}.ba-pct{bottom:12px;font-size:.7rem}}
 /* Service detail page */
 .svc-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px}
 .panel{background:linear-gradient(165deg,rgba(16,30,56,.85),rgba(8,15,30,.92));border:1px solid var(--line);
@@ -1811,17 +1822,19 @@ a.thumb-link:hover .tap-live{filter:brightness(1.25)}
 
     <div class="sec-head rv" style="margin-bottom:26px">
       <div class="kicker">Redesign Showcase</div>
-      <h2 style="font-size:clamp(1.6rem,3.4vw,2.4rem)">Before &amp; after: drag to compare</h2>
+      <h2 style="font-size:clamp(1.6rem,3.4vw,2.4rem)">Before &amp; after: auto-sliding comparison</h2>
     </div>
     <div class="ba rv" id="baBox">
       <div class="ba-pane ba-old"><span class="ba-tag">Before</span>
         <h3>Old, slow &amp; hard to trust</h3><p>Cluttered layout, tiny text on phones, no clear way to contact the business.</p></div>
       <div class="ba-pane ba-new"><span class="ba-tag">After · Skylar Tech</span>
         <h3>Premium, fast &amp; built to sell</h3><p>Bold design, clear prices and a WhatsApp button on every screen.</p></div>
+      <div class="ba-labels" aria-hidden="true"><span class="ba-label ba-label-before" id="baLabelBefore">Before</span><span class="ba-label ba-label-after" id="baLabelAfter">After · Skylar Tech</span></div>
       <div class="ba-handle" aria-hidden="true"></div>
+      <div class="ba-pct" id="baPct" aria-hidden="true">52% After</div>
       <input type="range" id="baRange" min="4" max="96" value="52" aria-label="Drag to compare before and after redesign">
     </div>
-    <p class="ba-cap">Sample redesign concept — drag the handle, or use arrow keys when selected.</p>
+    <p class="ba-cap">Sample redesign concept — auto-sliding before/after. Drag the handle to compare yourself; it resumes automatically.</p>
     <div style="height:44px"></div>
     <div class="chips" data-chips="websites" role="group" aria-label="Filter website projects"></div>
     <div class="grid" data-grid="websites"></div>
@@ -3763,7 +3776,58 @@ a.thumb-link:hover .tap-live{filter:brightness(1.25)}
   var baRange = document.getElementById("baRange");
   var baBox = document.getElementById("baBox");
   if(baRange && baBox){
-    baRange.addEventListener("input", function(){ baBox.style.setProperty("--ba", baRange.value + "%"); });
+    var baPct = document.getElementById("baPct");
+    var baBefore = document.getElementById("baLabelBefore");
+    var baAfter = document.getElementById("baLabelAfter");
+    var baValue = Number(baRange.value) || 52;
+    var baDir = 1, baPaused = false, baVisible = true, baResumeTimer = null, baLast = null;
+    function baRender(v){
+      baValue = Math.max(4, Math.min(96, v));
+      baBox.style.setProperty("--ba", baValue + "%");
+      baRange.value = Math.round(baValue);
+      var afterPct = Math.round(100 - baValue);
+      if(baPct) baPct.textContent = afterPct + "% After";
+      if(baBefore) baBefore.classList.toggle("dim", baValue < 28);
+      if(baAfter) baAfter.classList.toggle("dim", baValue > 72);
+      baRange.setAttribute("aria-valuetext", afterPct + "% after, " + Math.round(baValue) + "% before");
+    }
+    function baPause(){
+      baPaused = true; baBox.classList.remove("ba-auto");
+      if(baResumeTimer) clearTimeout(baResumeTimer);
+    }
+    function baResumeSoon(){
+      if(baResumeTimer) clearTimeout(baResumeTimer);
+      baResumeTimer = setTimeout(function(){ baPaused = false; baLast = null; }, 2500);
+    }
+    baRange.addEventListener("input", function(){ baPause(); baRender(Number(baRange.value)); baResumeSoon(); });
+    ["pointerdown","touchstart","mouseenter","focus"].forEach(function(ev){
+      baBox.addEventListener(ev, baPause, {passive:true});
+    });
+    ["pointerup","touchend","mouseleave","blur"].forEach(function(ev){
+      baBox.addEventListener(ev, baResumeSoon, {passive:true});
+    }, true);
+    if("IntersectionObserver" in window){
+      new IntersectionObserver(function(entries){
+        baVisible = entries[0].isIntersecting; baLast = null;
+      }, {threshold:.25}).observe(baBox);
+    }
+    function baTick(ts){
+      if(!baPaused && baVisible && !document.hidden && !reduced){
+        baBox.classList.add("ba-auto");
+        if(baLast !== null){
+          baValue += baDir * (ts - baLast) * 0.011;
+          if(baValue >= 88){ baValue = 88; baDir = -1; }
+          if(baValue <= 12){ baValue = 12; baDir = 1; }
+          baRender(baValue);
+        }
+        baLast = ts;
+      } else {
+        baBox.classList.remove("ba-auto"); baLast = null;
+      }
+      requestAnimationFrame(baTick);
+    }
+    baRender(baValue);
+    if(!reduced) requestAnimationFrame(baTick);
   }
   var toTop = document.getElementById("toTop");
   window.addEventListener("scroll", function(){
