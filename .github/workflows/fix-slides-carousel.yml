@@ -1,0 +1,41 @@
+name: Fix slides carousel placement
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move carousel block before closing body
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path('skylar-tech-portfolio.html')
+          s = p.read_text(encoding='utf-8')
+          start_marker = '<style id="slides-carousel-style">'
+          assert s.count(start_marker) == 1, s.count(start_marker)
+          start = s.index(start_marker)
+          end = s.index('</script>', start) + len('</script>')
+          block = s[start:end]
+          after = s[end:end+40]
+          assert '</body></html>";' in after, repr(after)
+          s2 = s[:start] + s[end:]
+          assert start_marker not in s2
+          assert '</body></html>";' in s2
+          body = s2.rindex('</body>')
+          s3 = s2[:body] + block + '\n' + s2[body:]
+          assert s3.count(start_marker) == 1
+          assert s3.index(start_marker) > s3.index('</body></html>";')
+          p.write_text(s3, encoding='utf-8')
+          print('moved block chars', len(block))
+          PY
+      - name: Commit fix
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add skylar-tech-portfolio.html
+          git diff --cached --stat
+          git commit -m "Fix slides carousel placement before closing body"
+          git push
